@@ -73,12 +73,7 @@ def extraire_matricule_camera():
             afficher_ocr(frame)
             matricule = traiter_image(frame)
             
-            if matricule:
-                type_vehicule = identifier_type_matricule(matricule)
-                print(f"🚗 Type de véhicule identifié : {type_vehicule}")
-                return matricule, type_vehicule
-            
-            return None, None
+           
         
         if key == ord('q'):
             break

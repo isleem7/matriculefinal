@@ -13,15 +13,12 @@ def home():
 def api_acces():
     acces = get_all_acces()
     result = []
-
     for a in acces:
         result.append({
             "matricule": a["matricule"],
             "date_heure": a["date_heure"],
-            "statut": a["statut"],
-            "type_vehicule": a["type_vehicule"] if "type_vehicule" in a.keys() else "Inconnu"
+            "statut": a["statut"]
         })
-
     return jsonify(result)
 
 if __name__ == "__main__":

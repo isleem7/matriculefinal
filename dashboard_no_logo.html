@@ -162,7 +162,6 @@ color:#ccc;
 <thead>
 <tr>
 <th>Matricule</th>
-<th>Type Véhicule</th>
 <th>Date & Heure</th>
 <th>Statut</th>
 </tr>
@@ -210,39 +209,26 @@ document.getElementById("nbRefuse").innerText = refuse;
 }
 
 function renderTable(data){
-
 const tbody=document.getElementById("accesTable");
 tbody.innerHTML="";
-
 data.forEach(item=>{
-
 const row=document.createElement("tr");
 const statusClass=item.statut==="AUTORISÉ"?"status-AUTORISÉ":"status-REFUSÉ";
-const typeVehicule = item.type_vehicule || "Inconnu";
-
 row.innerHTML=`
 <td>${item.matricule}</td>
-<td>${typeVehicule}</td>
 <td>${item.date_heure}</td>
 <td class="${statusClass}">${item.statut}</td>
 `;
-
 tbody.appendChild(row);
-
 });
 }
 
 function showNotification(item){
-
 const container=document.getElementById("notificationContainer");
-
 const div=document.createElement("div");
 div.className=`notification ${item.statut}`;
-const typeVehicule = item.type_vehicule || "Inconnu";
-div.innerHTML=`${item.matricule} - ${typeVehicule}<br>${item.statut} - ${item.date_heure}`;
-
+div.innerHTML=`${item.matricule}<br>${item.statut} - ${item.date_heure}`;
 container.appendChild(div);
-
 setTimeout(()=>container.removeChild(div),5000);
 }
 

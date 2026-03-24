@@ -11,12 +11,12 @@ def test_types_matricules():
     
     # Exemples de matricules tunisiennes
     test_cases = [
-        ("236 تونس 2203", "Véhicule Particulier"),
-        ("123456 نت", "Taxi"),
-        ("789 تونس 1234", "Transport"),
-        ("456 تونس 5678", "Véhicule Particulier"),
-        ("234567 نت", "Taxi"),
-        ("912 تونس 3456", "Transport"),
+        ("236 تونس 2203"),
+        ("123456 نت"),
+        ("789 تونس 1234"),
+        ("456 تونس 5678"),
+        ("234567 نت"),
+        ("912 تونس 3456"),
     ]
     
     print("\n📋 Tests de détection:\n")
@@ -25,8 +25,7 @@ def test_types_matricules():
         detected_type = identifier_type_matricule(matricule)
         status = "✅" if detected_type == expected_type else "⚠️"
         print(f"{status} Matricule: {matricule}")
-        print(f"   Type détecté: {detected_type}")
-        print(f"   Type attendu: {expected_type}")
+    
         print()
 
 def test_database_integration():
@@ -39,18 +38,18 @@ def test_database_integration():
     
     # Tester l'enregistrement
     test_matricules = [
-        ("236 تونس 2203", "Véhicule Particulier"),
-        ("123456 نت", "Taxi"),
-        ("789 تونس 1234", "Transport"),
+        ("236 تونس 2203"),
+        ("123456 نت"),
+        ("789 تونس 1234"),
     ]
     
-    for matricule, type_vehicule in test_matricules:
+    for matricule in test_matricules:
         date_heure = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         statut = "AUTORISÉ"
         
         try:
-            enregistrer_acces(matricule, date_heure, statut, type_vehicule)
-            print(f"✅ Enregistré: {matricule} - {type_vehicule}")
+            enregistrer_acces(matricule, date_heure, statut)
+            print(f"✅ Enregistré: {matricule}")
         except Exception as e:
             print(f"❌ Erreur: {e}")
     
@@ -70,10 +69,7 @@ def test_formatter():
         result = formatter_matricule_tunisienne(input_text)
         print(f"Input:  {input_text}")
         print(f"Output: {result}")
-        if result:
-            type_v = identifier_type_matricule(result)
-            print(f"Type:   {type_v}")
-        print()
+        
 
 if __name__ == "__main__":
     print("\n🚀 Démarrage des tests du système\n")

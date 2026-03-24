@@ -13,10 +13,9 @@ type_vehicule = "Véhicule Particulier"
 date_heure = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 statut = "AUTORISÉ"
 
-enregistrer_acces(matricule, date_heure, statut, type_vehicule)
+enregistrer_acces(matricule, date_heure, statut)
 print(f"✅ Enregistrement ajouté:")
 print(f"   Matricule: {matricule}")
-print(f"   Type: {type_vehicule}")
 print(f"   Date: {date_heure}")
 print(f"   Statut: {statut}")
 print("\n🌐 Vérifiez le dashboard maintenant!")
